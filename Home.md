@@ -40,7 +40,8 @@ urlpatterns = [
 ```
 
 
-- api URL 맨 끝에 `/`가 있느냐 없느냐에 따라 Django는 개발자가 알아보기 쉽게 메시지를 던져준다. 그런데 DEBUG가 False이면 301을 리턴한다..
+- api URL 맨 끝에 `/`가 있느냐 없느냐에 따라 Django는 개발자가 알아보기 쉽게 메시지를 던져준다.
+- 그런데 DEBUG가 False이면 301을 리턴한다..
 - DEBUG 모드를 True로 설정하기 위해 pytest.ini 파일에 다음 설정을 추가하면 된다.
 ```
 django_debug_mode = True
