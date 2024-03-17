@@ -1,4 +1,4 @@
-# `get_context_data()`
+# get_context_data()
 > commit: a068fdea552c1d704e6a31798d2026d704bfe9ab
 - `ListView`, `DetailView`와 같은 클래스는 기본적으로 `get_context_data()` 메서드를 내장하고 있다.
 - 예를 들어, `ListView`를 상속받은 `PostList`에서 단지 `model = Post`라고 선언하면 `get_context_data()`가 자동으로 `post_list = Post.objects.all()`을 명령한다.
