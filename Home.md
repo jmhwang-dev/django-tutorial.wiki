@@ -22,27 +22,16 @@ class PostList(ListView):
         context['no_category_post_count'] = Post.objects.filter(category=None).count()
         return context
 ```
-# 301 Error
-> commit: 9d6d8535b59141292880299c8dde6b5288352fab
+# Trailing Slash
+> commit: 80651eaafefbfb65d3df36789f34c8062fa58f6d
 
-- 카테고리 페이지를 만들 때, FBV로 `views.category_page`를 정의한 후, url을 정의했는데 301 에러를 만났다.
-- 오류가 없으려면 `category/<str:slug>` 에 맨마지막 `/`을 제거해야한다.
-```python
-# urls.py
-from django.urls import path
-from . import views
+## 기본 의미 
+- url 맨 끝에 `/`가 붙은 것은 해당 url 리소스가 디렉토리임을 의미
+- url 맨 끝에 `/`가 없는 겂은 해당 리소스가 파일(file)임을 의미
 
-urlpatterns = [
-    path('category/<str:slug>', views.category_page),
-    path('<int:pk>/', views.PostDetail.as_view()),
-]
-
-```
-
-
-- api URL 맨 끝에 `/`가 있느냐 없느냐에 따라 Django는 개발자가 알아보기 쉽게 메시지를 던져준다.
-- 그런데 DEBUG가 False이면 301을 리턴한다..
-- DEBUG 모드를 True로 설정하기 위해 pytest.ini 파일에 다음 설정을 추가하면 된다.
-```
-django_debug_mode = True
-```
+## Django에서는
+- 기본적으로 `/`가 붙어 있지 않은 url로 요청이 들어오면 아래와 같이 수행힌다.
+1. 먼저 해당 url과 딱 맞는 url 패턴이 있는지를 확인
+2. 만약 없다면 슬래시를 붙인 url로 다시 리디렉션
+- 그래서 우리가 url 패턴을 작성할 때 `/`가 붙어있는 형태로 작성하는 것이 일정한 형식을 유지하는 측면에서 좋다.
+- 그러면 슬래시가 안붙은 url로 요청이 들어오더라도 자동으로 `/`가 붙은 url로 연결되기 때문
